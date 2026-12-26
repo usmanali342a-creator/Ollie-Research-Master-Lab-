@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User account profiles, scholar details, level, XP, and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Display name or scholar title" },
+        "role": { "type": "string", "description": "Lab role" },
+        "level": { "type": "number", "description": "Scholar level" },
+        "xp": { "type": "number", "description": "Experience points" },
+        "streak": { "type": "number", "description": "Daily streak count" },
+        "equippedSkin": { "type": "string", "description": "Active Ollie skin identifier" },
+        "createdAt": { "type": "string", "description": "Account creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last profile update timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "articles": {
+      "title": "Research Article",
+      "description": "User saved library articles and documents",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Article unique ID" },
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "title": { "type": "string", "description": "Article or paper title" },
+        "source": { "type": "string", "description": "Publication source or author" },
+        "type": { "type": "string", "description": "Document type" },
+        "starred": { "type": "boolean", "description": "Starred status" },
+        "tags": { "type": "string", "description": "Comma separated tags or keywords" },
+        "doi": { "type": "string", "description": "DOI reference" },
+        "folder": { "type": "string", "description": "Library folder classification" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "chat_sessions": {
+      "title": "Chat Session",
+      "description": "Multi-turn Gemini chatbot session threads",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Session ID" },
+        "userId": { "type": "string", "description": "Owner UID" },
+        "title": { "type": "string", "description": "Chat session title" },
+        "role": { "type": "string", "description": "Chatbot role persona" },
+        "modelMode": { "type": "string", "description": "Model mode (flash, pro, lite)" },
+        "messageCount": { "type": "number", "description": "Total messages" },
+        "updatedAt": { "type": "string", "description": "Last message timestamp" }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "science_bookmarks": {
+      "title": "Science Skill Bookmark",
+      "description": "Biomedical proteins, PubMed citations, and chemical molecules bookmarked by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Bookmark ID" },
+        "userId": { "type": "string", "description": "Owner UID" },
+        "category": { "type": "string", "description": "Category: protein, pubmed, pubchem" },
+        "title": { "type": "string", "description": "Name or title" },
+        "identifier": { "type": "string", "description": "Accession, PMID, or CID" },
+        "summary": { "type": "string", "description": "Summary or details" },
+        "createdAt": { "type": "string", "description": "Timestamp" }
+      },
+      "required": ["id", "userId", "category", "title", "identifier"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User account documents stored per UID"
+    },
+    "/users/{userId}/articles/{articleId}": {
+      "schema": "articles",
+      "description": "Subcollection of research articles belonging to user"
+    },
+    "/users/{userId}/chat_sessions/{sessionId}": {
+      "schema": "chat_sessions",
+      "description": "Subcollection of multi-turn chat sessions belonging to user"
+    },
+    "/users/{userId}/science_bookmarks/{bookmarkId}": {
+      "schema": "science_bookmarks",
+      "description": "Subcollection of scientific discoveries bookmarked by user"
+    }
+  }
+}

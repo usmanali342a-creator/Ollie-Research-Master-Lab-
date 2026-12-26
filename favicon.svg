@@ -1,0 +1,85 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="robotBodyGrad" x1="256" y1="100" x2="256" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#8cc8ff" />
+      <stop offset="40%" stopColor="#4da3ff" />
+      <stop offset="100%" stopColor="#1a73e8" />
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="256" y1="180" x2="256" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#0a0e17" />
+      <stop offset="100%" stopColor="#151b26" />
+    </linearGradient>
+    <radialGradient id="antennaGlow" cx="370" cy="90" r="45" fx="370" fy="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#fff176" />
+      <stop offset="30%" stopColor="#fbc02d" />
+      <stop offset="100%" stopColor="#fbc02d" stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id="antennaPole" x1="330" y1="130" x2="365" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#b0bec5" />
+      <stop offset="100%" stopColor="#78909c" />
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="205" cy="235" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#e0f7fa" />
+      <stop offset="40%" stopColor="#00e5ff" stopOpacity="0.6" />
+      <stop offset="100%" stopColor="#00b0ff" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="eyeGlowRight" cx="307" cy="235" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#e0f7fa" />
+      <stop offset="40%" stopColor="#00e5ff" stopOpacity="0.6" />
+      <stop offset="100%" stopColor="#00b0ff" stopOpacity="0" />
+    </radialGradient>
+  </defs>
+
+  {/* Antenna Pole */}
+  <line x1="325" y1="140" x2="365" y2="100" stroke="#1b1b1b" strokeWidth="16" strokeLinecap="round" />
+  <line x1="325" y1="140" x2="365" y2="100" stroke="url(#antennaPole)" strokeWidth="8" strokeLinecap="round" />
+
+  {/* Antenna Joint/Base */}
+  <path d="M310 135 C315 125, 335 130, 340 142" stroke="#1b1b1b" strokeWidth="10" strokeLinecap="round" />
+
+  {/* Antenna Glow */}
+  <circle cx="370" cy="90" r="45" fill="url(#antennaGlow)" />
+  
+  {/* Antenna Bulb */}
+  <circle cx="370" cy="90" r="18" fill="#ffca28" stroke="#1b1b1b" strokeWidth="10" />
+  <circle cx="365" cy="85" r="5" fill="#ffffff" />
+
+  {/* Ears/Side Bolts */}
+  <rect x="76" y="215" width="40" height="90" rx="20" fill="#2979ff" stroke="#1b1b1b" strokeWidth="12" />
+  <rect x="88" y="235" width="16" height="50" rx="8" fill="#1565c0" />
+  
+  <rect x="396" y="215" width="40" height="90" rx="20" fill="#2979ff" stroke="#1b1b1b" strokeWidth="12" />
+  <rect x="408" y="235" width="16" height="50" rx="8" fill="#1565c0" />
+
+  {/* Main Robot Head Outline */}
+  <rect x="100" y="110" width="312" height="290" rx="135" fill="url(#robotBodyGrad)" stroke="#1b1b1b" strokeWidth="16" />
+
+  {/* Head Highlight */}
+  <path d="M135 190 C150 135, 362 135, 377 190 C340 155, 172 155, 135 190 Z" fill="#ffffff" opacity="0.25" />
+
+  {/* Screen Frame/Inner Faceplate */}
+  <rect x="134" y="164" width="244" height="182" rx="80" fill="url(#screenGrad)" stroke="#1b1b1b" strokeWidth="14" />
+
+  {/* Eye Glow Effects */}
+  <circle cx="205" cy="235" r="30" fill="url(#eyeGlow)" />
+  <circle cx="307" cy="235" r="30" fill="url(#eyeGlowRight)" />
+
+  {/* Pixelated Eye Left */}
+  <rect x="189" y="223" width="8" height="24" rx="2" fill="#00e5ff" />
+  <rect x="213" y="223" width="8" height="24" rx="2" fill="#00e5ff" />
+  <rect x="197" y="215" width="16" height="8" rx="2" fill="#00e5ff" />
+  <rect x="197" y="247" width="16" height="8" rx="2" fill="#00e5ff" />
+  <rect x="201" y="227" width="8" height="8" rx="1.5" fill="#ffffff" />
+
+  {/* Pixelated Eye Right */}
+  <rect x="291" y="223" width="8" height="24" rx="2" fill="#00e5ff" />
+  <rect x="315" y="223" width="8" height="24" rx="2" fill="#00e5ff" />
+  <rect x="299" y="215" width="16" height="8" rx="2" fill="#00e5ff" />
+  <rect x="299" y="247" width="16" height="8" rx="2" fill="#00e5ff" />
+  <rect x="303" y="227" width="8" height="8" rx="1.5" fill="#ffffff" />
+
+  {/* Pixelated Digital Smile */}
+  <rect x="226" y="278" width="8" height="8" rx="2" fill="#00e5ff" />
+  <rect x="278" y="278" width="8" height="2" fill="#00e5ff" />
+  <rect x="234" y="286" width="44" height="8" rx="3" fill="#00e5ff" />
+</svg>
